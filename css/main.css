@@ -1385,7 +1385,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #ba401a;
+    background: #f906ff;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3077,19 +3077,65 @@ html.theme-light .sidebar-categories-list .sidebar-cat .sidebar-cat-posts li a::
 html.theme-light .sidebar-categories-list .sidebar-cat > a::before {
   color: rgba(85,110,145,0.95);
 }
-/* Reading page: add gray background for article card */
-.main-inner:not(.index) .post-block {
-  background: rgba(120,120,120,0.18) !important;
-  border-radius: 14px;
-}
-/* Home page: add translucent gray background for each post card */
-.main-inner.index .post-block {
+/* Article cards and pagination share the same surface. */
+.main-inner:not(.index) .post-block,
+.main-inner.index .post-block,
+.main-inner .pagination {
   background: rgba(120,120,120,0.18) !important;
   border-radius: 14px;
 }
 html.theme-light .main-inner:not(.index) .post-block,
-html.theme-light .main-inner.index .post-block {
+html.theme-light .main-inner.index .post-block,
+html.theme-light .main-inner .pagination {
   background: rgba(255,255,255,0.96) !important;
+}
+.main-inner .pagination {
+  display: flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border: 0;
+  font-variant-numeric: tabular-nums;
+}
+.main-inner .pagination > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  line-height: 1;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.main-inner .pagination .space {
+  min-width: 0;
+  padding: 0 2px;
+}
+.main-inner .pagination a:hover,
+.main-inner .pagination a:focus-visible {
+  background: rgba(127,184,255,0.22);
+  color: var(--link-hover-color);
+}
+.main-inner .pagination a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.main-inner .pagination .page-number.current {
+  background: #7fb8ff;
+  color: #122338;
+  font-weight: 600;
+}
+html.theme-light .main-inner .pagination .page-number.current {
+  background: #315e93;
+  color: #fff;
 }
 .main-inner.index .post-block:not(:first-child):not(:first-child) {
   border-radius: 14px !important;
@@ -3124,6 +3170,7 @@ html.theme-light .main-inner.index .post-block {
 }
 /* Make the follow-me box shorter (lower height) */
 .followme {
+  background: transparent;
   border-left: 3px solid #428bca !important;
   padding-top: 0.2em !important;
   padding-bottom: 0.2em !important;
@@ -3138,9 +3185,6 @@ html.theme-light .main-inner.index .post-block {
   font-size: 11px !important;
 }
 /* Home page: show several lines of excerpt with ellipsis */
-.main-inner.index.posts-expand .post-body > :not(:first-child) {
-  display: none !important;
-}
 .main-inner.index.posts-expand .post-body > :first-child {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -3148,6 +3192,9 @@ html.theme-light .main-inner.index .post-block {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: normal;
+}
+.main-inner.index.posts-expand .post-body > p:first-child {
+  white-space: pre-wrap;
 }
 /* Music dock: a round button that expands into the player panel */
 .music-dock {
